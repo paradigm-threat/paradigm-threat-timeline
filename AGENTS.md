@@ -6,13 +6,13 @@ Single entry point for assistants working in this repo. **Deep dives stay in lin
 
 ## Git and go-live
 
-Catalog repo **`paradigm-threat-timeline`** · branch **`main`** · publish origin **`iad1`**.
+Catalog repo **`paradigm-threat-timeline`** · branch **`main`** · publish origin **`pub1`** (`git://pub1.relaygateway.net:9418/paradigm-threat-timeline.git`; catalog `publish_origin`). Retired Spot remotes `iad1`/`hkg1` may be unreachable.
 
 | Step | Action |
 |------|--------|
 | 1 | Checkout **`main`**. |
-| 2 | **`git push iad1 HEAD:main`** first — server waits for mesh; **push failure = publish failed**. |
-| 3 | **`git push gitlab HEAD:main`** after iad1 succeeds. |
+| 2 | **`git push pub1 HEAD:main`** first — server waits for mesh; **push failure = publish failed**. If tip already matches HEAD after peer notify, treat as published. |
+| 3 | **`git push gitlab HEAD:main`** after pub1 succeeds, then **`github`**. |
 
 After editing **`content/`**: run **`npm run validate-events`** (pre-commit runs it). Push refreshes Relay QUERY indexes.
 
