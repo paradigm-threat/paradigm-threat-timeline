@@ -9,7 +9,7 @@ alwaysApply: true
 
 ## Always
 
-- **Go-live:** `git push iad1 HEAD:main` (mesh wait is server-side; failure = publish failed) → `git push gitlab HEAD:main`.
+- **Go-live:** `git push pub1 HEAD:main` (mesh wait is server-side; failure = publish failed) → `git push gitlab HEAD:main`.
 - **Content edits:** `npm run validate-events` after changing **`content/`**.
 - **Timeline canon:** [`docs/AGENT_INSTRUCTIONS.md`](../../docs/AGENT_INSTRUCTIONS.md).
 
