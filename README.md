@@ -54,11 +54,10 @@ npm run refactor-sections # Sections, timeline_sources
 
 To serve the timeline to paradigm-threat-site:
 
-1. Push to GitHub
-2. Enable GitHub Pages (Settings → Pages → source: GitHub Actions)
-3. The workflow in `.github/workflows/static.yml` deploys on push to `master`
+1. Push to **pub1** (Relay publish origin), then gitlab, then github
+2. GitHub Pages is enabled from **`main` / root** → `https://paradigm-threat.github.io/paradigm-threat-timeline/`
 
-paradigm-threat-site fetches from `NEXT_PUBLIC_TIMELINE_BASE_URL` (default: `https://clevertree.github.io/paradigm-threat-timeline`).
+paradigm-threat-site fetches from `NEXT_PUBLIC_TIMELINE_BASE_URL` (default: `https://paradigm-threat-timeline.pub1.relaygateway.net`). Relay is canonical; GitHub Pages mirrors static `export/` and media.
 
 ## Local Development
 
