@@ -34,7 +34,15 @@ After editing **`content/`**: run **`npm run validate-events`** (pre-commit runs
 | Æther vocabulary | [`../paradigm-threat-files/docs/LLM_AETHER_VOCABULARY_MAXWELL_DEBATE.md`](../paradigm-threat-files/docs/LLM_AETHER_VOCABULARY_MAXWELL_DEBATE.md) |
 | Blog entries | [`../paradigm-threat-files/docs/BLOG.md`](../paradigm-threat-files/docs/BLOG.md) |
 | Dead-URL replacement sweep | [`../paradigm-threat-files/docs/DEAD_URL_REPLACEMENT_SWEEP.md`](../paradigm-threat-files/docs/DEAD_URL_REPLACEMENT_SWEEP.md) |
+| Russian book/appendix export (glossary, protect, QA) | [`docs/RUSSIAN_EXPORT.md`](docs/RUSSIAN_EXPORT.md) |
 
 **Hard rules:** Timeline repo does **not** host investigations — link to **paradigm-threat-files** with root-relative paths (`/history/…`). Never implement **CONTENT_STRATEGY** recommendations without user approval.
 
-*Last updated: 2026-09-12*
+### Russian exports (short)
+
+1. `npm run export` (English).
+2. `npm run export:russian-remote` (LibreTranslate `:5588`) **or** `npm run export:russian-argos-local` if relays are down.
+3. Glossary/protect is automatic via `scripts/ru_translate_glossary.py`; curated fixes via `scripts/postprocess_ru_docx.py`.
+4. Extend glossary + `_CALQUE_FIXES` when QA finds new hard fails — see [`docs/RUSSIAN_EXPORT.md`](docs/RUSSIAN_EXPORT.md).
+
+*Last updated: 2026-12-08*

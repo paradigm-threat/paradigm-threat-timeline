@@ -43,7 +43,12 @@ npm run audit-missing     # Ensure content files match XX.YY.ZZ-slug.md
 npm run split-chronology  # Extract events from paradigm-threat-files (read-only)
 npm run normalize-events  # Dates, filenames, priorities
 npm run refactor-sections # Sections, timeline_sources
+npm run export            # English DOCX + LibreOffice PDF → export/
+npm run export:russian-remote       # RU via LibreTranslate relay (:5588)
+npm run export:russian-argos-local  # RU via local Argos (relay fallback)
 ```
+
+Russian quality (glossary, protect tokens, postprocess, QA checklist): [`docs/RUSSIAN_EXPORT.md`](docs/RUSSIAN_EXPORT.md).
 
 ## AI Instructions
 

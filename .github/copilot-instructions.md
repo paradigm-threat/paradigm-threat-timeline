@@ -112,12 +112,16 @@ The PDF and DOCX generators require Python packages that are **not** installed s
 |---------|--------|
 | `npm run generate-exports` | `export/timeline-book.pdf`, `timeline-appendix.pdf`, `timeline-book.docx`, `timeline-appendix.docx` (native fpdf2 PDFs + python-docx) |
 | `npm run export` | DOCX via venv, then PDF via **LibreOffice** conversion (different PDF pipeline) |
+| `npm run export:russian-remote` | RU DOCX via LibreTranslate `:5588` + glossary/protect + postprocess |
+| `npm run export:russian-argos-local` | RU DOCX/PDF via local Argos when relays are down |
 
 `scripts/export.sh` still: venv → `generate-docx.py` → `libreoffice --headless --convert-to pdf`. Use **`generate-exports`** for the print-spec native PDFs in `PRINT_GOALS.md`.
 
+**Russian quality:** always use glossary wrap (`scripts/ru_translate_glossary.py`) and `scripts/postprocess_ru_docx.py`. Checklist and forced terms: **`docs/RUSSIAN_EXPORT.md`**. When QA finds a new hard fail (e.g. SIGINT→«ЗНАЧИТЕЛЬНОЕ»), add it to the glossary **and** `_CALQUE_FIXES` before the next RU run.
+
 **Do not** rely on bare `python3 scripts/generate-pdf.py` unless system Python has `fpdf2` etc. Prefer **`npm run generate-exports`**.
 
-> **LibreOffice dependency (for `npm run export` only):** Without `libreoffice` on PATH, `export.sh` skips DOCX→PDF conversion. **`npm run generate-exports`** does not need LibreOffice.
+> **LibreOffice dependency (for `npm run export` / RU PDFs):** Without `libreoffice` on PATH, `export.sh` / local Argos skip DOCX→PDF conversion. **`npm run generate-exports`** does not need LibreOffice.
 
 ## Image Generation (Golden Age vs Dark Age)
 

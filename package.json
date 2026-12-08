@@ -1,6 +1,6 @@
 {
   "name": "paradigm-threat-timeline",
-  "version": "1.2.245",
+  "version": "1.2.246",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +17,8 @@
     "generate-exports": "npm run generate-pdf && npm run generate-docx",
     "export": "bash scripts/export.sh",
     "export:russian-remote": "bash scripts/export-russian-remote.sh",
+    "export:russian-argos-local": "bash scripts/export-russian-argos-local.sh",
+    "postprocess-ru": "bash scripts/run-with-export-venv.sh scripts/postprocess_ru_docx.py",
     "dev": "npx serve . -p 3011 --cors",
     "check-dead-urls": "node scripts/check-dead-urls.mjs",
     "prepare": "husky"

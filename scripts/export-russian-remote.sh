@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Russian DOCX + TXT export via remote relay (slow — run separately from export.sh).
-# Prerequisite: npm run export  (English timeline-book/appendix .docx + .txt)
+# Russian DOCX export via remote LibreTranslate relay (slow — run separately from export.sh).
+# Prerequisite: npm run export  (English timeline-book/appendix .docx)
+# Quality: scripts/ru_translate_glossary.py (skip/protect/glossary) + postprocess_ru_docx.py
+# Canon:  docs/RUSSIAN_EXPORT.md
+# Fallback when :5588 is down: npm run export:russian-argos-local
 #
 # Usage:
 #   bash scripts/export-russian-remote.sh
@@ -21,6 +24,8 @@
 #   PARADIGM_TRANSLATE_WORKERS — parallel paragraph jobs for relay mode (default 4)
 #   PARADIGM_TRANSLATE_RETRIES / PARADIGM_TRANSLATE_BACKOFF / PARADIGM_TRANSLATE_BACKOFF_MAX — relay retries
 #   PARADIGM_TRANSLATE_RESUME=1 — skip a pair if *-ru.* exists and is newer than English source
+#   PARADIGM_TRANSLATE_NO_GLOSSARY=1 — disable skip/protect/glossary wrap (debug only)
+#   PARADIGM_TRANSLATE_SKIP_POSTPROCESS=1 — skip postprocess_ru_docx at end of run
 set -euo pipefail
 export PYTHONUNBUFFERED=1
 

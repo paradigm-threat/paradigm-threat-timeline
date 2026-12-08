@@ -17,7 +17,7 @@ The **religious** edition lives in a **parallel tree on `main`**, adapted by **m
 
 - **Single source of truth for the site:** `content/**/*.md` drives `scripts/build-events-from-content.py` and Relay `content_events` index. Validation expects every content article to match `XX.YY.ZZ-slug.md` so Relay can index it.
 - **Print today:** `scripts/generate-pdf.py` and `scripts/generate-docx.py` use `CONTENT_DIR = REPO_DIR / "content"` and scan all `*.md` there. There is **no edition switch** yet (see Phase 2 below).
-- **Precedent:** `scripts/export-russian-remote.sh` already treats some exports as separate from canonical English `content/` for the web app.
+- **Precedent:** `scripts/export-russian-remote.sh` / `export:russian-argos-local` already treat RU exports as separate from canonical English `content/` for the web app. Quality pipeline (glossary, protect, postprocess): [`RUSSIAN_EXPORT.md`](RUSSIAN_EXPORT.md).
 
 Replacing `content/` on **perpetual branches** would break timeline validation or require divergent content trees. Prefer **one parallel `content-editions/` tree on `main`** for the religious product.
 

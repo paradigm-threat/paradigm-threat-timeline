@@ -53,4 +53,6 @@ echo "=== Done ==="
 echo "Output files:"
 ls -lh "$EXPORT_DIR"/timeline-book.docx "$EXPORT_DIR"/timeline-appendix.docx 2>/dev/null || true
 ls -lh "$EXPORT_DIR"/timeline-*.pdf 2>/dev/null || true
-echo "Russian: npm run export:russian-remote   (defaults: atlanta3; override PARADIGM_TRANSLATE_URL)"
+echo "Russian (glossary/protect on by default — docs/RUSSIAN_EXPORT.md):"
+echo "  npm run export:russian-remote        # LibreTranslate :5588 (preferred)"
+echo "  npm run export:russian-argos-local   # local Argos fallback"

@@ -29,6 +29,7 @@ from typing import Callable
 # ---------------------------------------------------------------------------
 # DOCX structure (paragraphs + nested tables) — same rules as export_translate_util
 # ---------------------------------------------------------------------------
+# Glossary lives beside this file (also scp'd by run-docx-translate-on-atlanta3.sh).
 from docx.document import Document as DocxDocument
 from docx.oxml.table import CT_Tbl
 from docx.oxml.text.paragraph import CT_P
@@ -190,6 +191,22 @@ def translate_docx_argos(
             tls.tr = get_translation_from_codes(source, target)
             tr = tls.tr
         return tr.translate(text)
+
+    # Glossary / protect / post-calques (docs/RUSSIAN_EXPORT.md)
+    try:
+        from ru_translate_glossary import wrap_translate_fn
+
+        translate_segment = wrap_translate_fn(translate_segment)  # type: ignore[assignment]
+    except ImportError:
+        gloss = Path(__file__).resolve().parent / "ru_translate_glossary.py"
+        if gloss.is_file():
+            import importlib.util
+
+            spec = importlib.util.spec_from_file_location("ru_translate_glossary", gloss)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                translate_segment = mod.wrap_translate_fn(translate_segment)  # type: ignore[assignment]
 
     path_ru.parent.mkdir(parents=True, exist_ok=True)
     doc = Document(str(path_en))

@@ -20,6 +20,10 @@ Resilience (relay HTTP):
   PARADIGM_TRANSLATE_RETRIES — max attempts per segment (default 6)
   PARADIGM_TRANSLATE_BACKOFF — initial backoff seconds before retry (default 2.0)
   PARADIGM_TRANSLATE_BACKOFF_MAX — cap on backoff (default 90)
+
+Glossary / protect (always on unless PARADIGM_TRANSLATE_NO_GLOSSARY=1):
+  scripts/ru_translate_glossary.py — skip keywords/titles, mask hashtags/URLs/acronyms,
+  force known EN→RU phrases, post-fix Argos calques. See docs/RUSSIAN_EXPORT.md.
 """
 
 from __future__ import annotations
@@ -209,6 +213,27 @@ def _wrap_translate_chunked(
     return inner
 
 
+def _maybe_wrap_glossary(translate_fn: Callable[[str], str]) -> Callable[[str], str]:
+    if _env_truthy("PARADIGM_TRANSLATE_NO_GLOSSARY"):
+        return translate_fn
+    try:
+        from ru_translate_glossary import wrap_translate_fn
+    except ImportError:
+        # When scripts/ is not on sys.path (rare), load beside this file
+        import importlib.util
+
+        gloss_path = Path(__file__).resolve().parent / "ru_translate_glossary.py"
+        if not gloss_path.is_file():
+            return translate_fn
+        spec = importlib.util.spec_from_file_location("ru_translate_glossary", gloss_path)
+        if spec is None or spec.loader is None:
+            return translate_fn
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.wrap_translate_fn(translate_fn)
+    return wrap_translate_fn(translate_fn)
+
+
 def translate_docx(
     path_en: Path,
     path_ru: Path,
@@ -219,6 +244,8 @@ def translate_docx(
     parallel_workers: int = 1,
 ) -> None:
     from docx import Document
+
+    translate_fn = _maybe_wrap_glossary(translate_fn)
 
     path_ru.parent.mkdir(parents=True, exist_ok=True)
     doc = Document(str(path_en))
@@ -315,6 +342,7 @@ def translate_long_text(
     progress_prefix: str | None = None,
 ) -> str:
     """Translate long text; optional progress_prefix prints each API/chunk call."""
+    translate_fn = _maybe_wrap_glossary(translate_fn)
     n = [0]
     total_chunks = _count_long_text_requests(text) if progress_prefix else 0
 
@@ -695,7 +723,61 @@ def run_russian_export(
             )
         print(f"  Wrote {ru_path}", flush=True)
 
+    # Curated XML postprocess (TL;DR→Кратко, Norse paragraph, calques)
+    if not _env_truthy("PARADIGM_TRANSLATE_SKIP_POSTPROCESS"):
+        try:
+            from postprocess_ru_docx import (
+                APPENDIX_REPLACEMENTS,
+                BOOK_REPLACEMENTS,
+                patch_docx_xml,
+            )
+        except ImportError:
+            post_path = Path(__file__).resolve().parent / "postprocess_ru_docx.py"
+            if post_path.is_file():
+                import importlib.util
+
+                spec = importlib.util.spec_from_file_location("postprocess_ru_docx", post_path)
+                if spec and spec.loader:
+                    mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(mod)
+                    APPENDIX_REPLACEMENTS = mod.APPENDIX_REPLACEMENTS
+                    BOOK_REPLACEMENTS = mod.BOOK_REPLACEMENTS
+                    patch_docx_xml = mod.patch_docx_xml
+                else:
+                    patch_docx_xml = None  # type: ignore
+            else:
+                patch_docx_xml = None  # type: ignore
+        if patch_docx_xml is not None:
+            print("\n=== Postprocess RU DOCX (glossary / curated fixes) ===", flush=True)
+            book_ru = export_dir / "timeline-book-ru.docx"
+            app_ru = export_dir / "timeline-appendix-ru.docx"
+            if book_ru.is_file():
+                print(f"--- {book_ru.name} (book) ---", flush=True)
+                patch_docx_xml(
+                    book_ru,
+                    BOOK_REPLACEMENTS,
+                    dry_run=False,
+                    backup=not _env_truthy("PARADIGM_TRANSLATE_NO_POSTPROCESS_BACKUP"),
+                    warn_norse_missing=True,
+                )
+            if app_ru.is_file():
+                print(f"--- {app_ru.name} (appendix) ---", flush=True)
+                patch_docx_xml(
+                    app_ru,
+                    APPENDIX_REPLACEMENTS,
+                    dry_run=False,
+                    backup=not _env_truthy("PARADIGM_TRANSLATE_NO_POSTPROCESS_BACKUP"),
+                    warn_norse_missing=False,
+                )
+
     print("\n=== Russian export done ===", flush=True)
+    print(
+        "Next: LibreOffice PDFs if needed:\n"
+        "  libreoffice --headless --convert-to pdf --outdir export \\\n"
+        "    export/timeline-book-ru.docx export/timeline-appendix-ru.docx\n"
+        "Checklist: docs/RUSSIAN_EXPORT.md",
+        flush=True,
+    )
 
 
 def probe_relay_languages(base_url: str) -> None:

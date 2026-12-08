@@ -128,6 +128,7 @@ Investigations live in **paradigm-threat-files** (separate repo), not in the tim
 ### Investigations are NOT part of the book
 
 - Investigation files are **excluded** from PDF/DOCX exports. They are web-only reference material.
+- **Russian exports:** after English `npm run export`, use `npm run export:russian-remote` (LibreTranslate) or `npm run export:russian-argos-local` (Argos fallback). Glossary/protect/postprocess are mandatory — see [`RUSSIAN_EXPORT.md`](RUSSIAN_EXPORT.md).
 - Timeline articles in `content/` must **not** use relative paths to investigations (e.g. `../../investigations/...`) — these won't resolve in the printed book.
 - Instead, link to the live website's Browser mode:
   ```
