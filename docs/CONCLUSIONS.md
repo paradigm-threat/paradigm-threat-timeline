@@ -16,7 +16,7 @@ Speculations and conclusions ascertained from the Alternate Earth History Timeli
 ## MudFlood and the 18th Century
 
 - **Pugachev Rebellion trigger**: The MudFlood Energetic Event was triggered by the need to defeat the Pugachev Rebellion (1773–1774). Pugachev was Peter III, descendant of Christ, leading giants and smaller humans against the Romanov dynasty.
-- **Mars-directed energy weapons**: The MudFlood was caused by large-scale Directed Energy Weapons on Mars, fired at Earth during opposition. The secondary discharge backfired, devastating Martian surface cities.
+- **CERN-style quantum weapon**: The MudFlood was caused by a secretive underground CERN-style quantum weapon on Mars (slave-built under masters; tip agency open), not a Hollywood space laser. The quantum surge coupled at Earth; the hollow Earth charged like a planet-sized CERN; a reverse quantum portal dumped largely the same effect back to Mars during opposition, destroying the Martian biosphere.
 - **1775 Rus-Horde breakup**: The defeat of Pugachev led to the dissolution of the Rus-Horde (Tartarian) Empire. Siberia was laid waste; Tartary was erased from maps.
 
 ## Pyramids and Exodus
